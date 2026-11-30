@@ -1,0 +1,15 @@
+#!/bin/sh
+# Restore a configuration backup file:  sudo ff-restore /path/to/ff-backup-YYYYMMDD-HHMMSS.json
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+[ -f "$1" ] || { echo "usage: sudo ff-restore <backup.json>"; exit 2; }
+install -o ffweb -g ffweb -m 600 "$1" /var/lib/family-firewall/restore.json
+systemctl stop ff-web
+cd /opt/family-firewall && runuser -u ffweb -- env FF_CONFIG=/etc/family-firewall/firewall.env \
+  /opt/family-firewall/venv/bin/python -c "
+import json; from pathlib import Path
+from backend.app import backup, config; from backend.app.db import DB
+c = config.load(); db = DB(c.db_path, c.migrations_dir)
+backup.write_file(db, c.backup_dir, 'before ff-restore')
+print(backup.restore(db, json.load(open('/var/lib/family-firewall/restore.json'))))"
+rm -f /var/lib/family-firewall/restore.json
+systemctl start ff-web && echo "Restored. Rules re-apply within seconds."

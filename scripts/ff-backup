@@ -1,0 +1,12 @@
+#!/bin/sh
+# Save a configuration backup to /var/lib/family-firewall/backups (or a path you give).
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+DEST="${1:-/var/lib/family-firewall/backups}"
+cd /opt/family-firewall && runuser -u ffweb -- env FF_CONFIG=/etc/family-firewall/firewall.env \
+  /opt/family-firewall/venv/bin/python -c "
+import sys; from pathlib import Path
+from backend.app import backup, config; from backend.app.db import DB
+c = config.load(); p = backup.write_file(DB(c.db_path, c.migrations_dir), Path('/var/lib/family-firewall/backups'), 'ff-backup command')
+print(p)" | tee /tmp/ff-last-backup
+[ "$DEST" != "/var/lib/family-firewall/backups" ] && cp "$(cat /tmp/ff-last-backup)" "$DEST" && echo "copied to $DEST"
+cp /etc/family-firewall/firewall.env /var/lib/family-firewall/backups/firewall.env.bak && chmod 600 /var/lib/family-firewall/backups/firewall.env.bak

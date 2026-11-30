@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Firewall screen</title>
+<link rel="stylesheet" href="/static/css/kiosk.css">
+<script type="module" src="/static/js/kiosk.js"></script>
+</head>
+<body>
+<div class="k" id="k">
+  <header>
+    <div class="net"><span class="led" id="led"></span><div><div class="big" id="net">Starting</div><div class="sub" id="netsub"></div></div></div>
+    <div class="clock"><div class="big" id="clock">--:--</div><div class="sub" id="date"></div></div>
+  </header>
+  <section class="flow">
+    <div><div class="lbl">Download</div><div class="huge" id="down">0</div><div class="unit" id="downu">Mb/s</div></div>
+    <div><div class="lbl">Upload</div><div class="huge up" id="up">0</div><div class="unit" id="upu">Mb/s</div></div>
+    <canvas id="spark" aria-hidden="true"></canvas>
+  </section>
+  <section class="tiles">
+    <div><div class="lbl">Devices online</div><div class="v" id="dev">0</div></div>
+    <div><div class="lbl">Paused now</div><div class="v" id="paused">0</div><div class="sub" id="pnames"></div></div>
+    <div><div class="lbl">Blocked lookups</div><div class="v" id="blk">0</div><div class="sub" id="blkp"></div></div>
+    <div><div class="lbl">Used today</div><div class="v" id="today">0</div></div>
+    <div><div class="lbl">CPU</div><div class="v" id="cpu">0</div><div class="sub" id="temp"></div></div>
+    <div><div class="lbl">SSD used</div><div class="v" id="disk">0</div><div class="sub" id="ram"></div></div>
+  </section>
+  <footer>
+    <span class="chk" id="c-fw">Firewall</span><span class="chk" id="c-dns">DNS filter</span><span class="chk" id="c-dhcp">DHCP</span>
+    <span class="alert hidden" id="alerts"></span>
+    <span class="admin">Admin: <b id="ip"></b></span>
+  </footer>
+</div>
+</body>
+</html>

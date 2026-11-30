@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="860" height="420" rx="14" fill="#1c2142"/>
+  <text x="24" y="32" fill="#e9ebf7" font-size="17" font-weight="700">Software on the Pi</text>
+  <rect x="24" y="52" width="812" height="110" rx="10" fill="#161a35" stroke="#2f3668"/>
+  <text x="40" y="74" fill="#8389b8">Unprivileged (user ffweb)</text>
+  <g fill="#242a52" stroke="#3a4180" stroke-width="1.5">
+    <rect x="40" y="86" width="170" height="60" rx="8"/><rect x="230" y="86" width="250" height="60" rx="8"/>
+    <rect x="500" y="86" width="150" height="60" rx="8"/><rect x="670" y="86" width="150" height="60" rx="8"/>
+  </g>
+  <text x="125" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">Caddy HTTPS</text><text x="125" y="130" fill="#b0b5dc" text-anchor="middle" font-size="11">192.168.1.53:443 only</text>
+  <text x="355" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">ff-web (FastAPI)</text><text x="355" y="130" fill="#b0b5dc" text-anchor="middle" font-size="11">dashboard, API, policy engine, scheduler</text>
+  <text x="575" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">SQLite</text><text x="575" y="130" fill="#b0b5dc" text-anchor="middle" font-size="11">devices, rules, traffic</text>
+  <text x="745" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">Kiosk screen</text><text x="745" y="130" fill="#b0b5dc" text-anchor="middle" font-size="11">cage + Chromium</text>
+  <rect x="24" y="190" width="812" height="100" rx="10" fill="#161a35" stroke="#f2b544"/>
+  <text x="40" y="212" fill="#f2b544">Privileged (root), tiny fixed command set over a Unix socket</text>
+  <rect x="40" y="222" width="250" height="56" rx="8" fill="#242a52" stroke="#f2b544"/>
+  <text x="165" y="246" fill="#e9ebf7" text-anchor="middle" font-weight="700">ff-policyd</text><text x="165" y="264" fill="#b0b5dc" text-anchor="middle" font-size="11">validate, nft -c, atomic apply, rollback</text>
+  <rect x="320" y="222" width="230" height="56" rx="8" fill="#242a52" stroke="#3a4180"/>
+  <text x="435" y="246" fill="#e9ebf7" text-anchor="middle" font-weight="700">nftables (kernel)</text><text x="435" y="264" fill="#b0b5dc" text-anchor="middle" font-size="11">block sets, NAT, DNS redirect, counters</text>
+  <rect x="580" y="222" width="240" height="56" rx="8" fill="#242a52" stroke="#3a4180"/>
+  <text x="700" y="246" fill="#e9ebf7" text-anchor="middle" font-weight="700">dnsmasq (DHCP only)</text><text x="700" y="264" fill="#b0b5dc" text-anchor="middle" font-size="11">leases, reservations</text>
+  <rect x="24" y="310" width="812" height="90" rx="10" fill="#161a35" stroke="#2f3668"/>
+  <rect x="40" y="326" width="330" height="58" rx="8" fill="#242a52" stroke="#3a4180"/>
+  <text x="205" y="350" fill="#e9ebf7" text-anchor="middle" font-weight="700">AdGuard Home (DNS filter, port 53)</text><text x="205" y="368" fill="#b0b5dc" text-anchor="middle" font-size="11">per-device services, categories, Safe Search, query log</text>
+  <text x="400" y="352" fill="#b0b5dc" font-size="12">ff-web drives AdGuard Home through its local API (127.0.0.1:3000).</text>
+  <text x="400" y="370" fill="#b0b5dc" font-size="12">ff-web never runs shell commands as root and never edits rules itself.</text>
+  <g stroke="#b0b5dc" stroke-width="1.5" fill="none"><path d="M210 116 H230"/><path d="M480 116 H500"/><path d="M290 250 H320"/><path d="M300 146 C290 180 200 190 165 222"/></g>
+  <text x="300" y="180" fill="#f2b544" font-size="11">JSON over /run/family-firewall/policyd.sock</text>
+</svg>

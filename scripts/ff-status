@@ -1,0 +1,12 @@
+#!/bin/sh
+# One-screen health summary for SSH sessions.
+for s in ff-policyd ff-web AdGuardHome dnsmasq caddy ff-kiosk; do
+  printf "%-14s %s\n" "$s" "$(systemctl is-active $s 2>/dev/null)"
+done
+echo
+nft list table inet ff >/dev/null 2>&1 && echo "Firewall table: loaded" || echo "Firewall table: NOT loaded"
+echo "Blocked IPs:    $(nft -j list set inet ff blocked_v4 2>/dev/null | grep -o '"elem": \[[^]]*\]' | tr -d '"elem: []')"
+echo "IPv4 forward:   $(sysctl -n net.ipv4.ip_forward)"
+echo "DHCP leases:    $(wc -l < /var/lib/misc/dnsmasq.leases 2>/dev/null || echo 0)"
+echo "Temperature:    $(awk '{printf "%.1f C", $1/1000}' /sys/class/thermal/thermal_zone0/temp)"
+command -v vcgencmd >/dev/null && echo "Throttled:      $(vcgencmd get_throttled)"

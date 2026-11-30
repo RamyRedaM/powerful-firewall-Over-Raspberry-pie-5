@@ -1,0 +1,36 @@
+[Unit]
+Description=Family Firewall dashboard and API (unprivileged)
+After=network-online.target ff-policyd.service AdGuardHome.service
+Wants=network-online.target ff-policyd.service
+
+[Service]
+Type=simple
+User=ffweb
+Group=ffweb
+SupplementaryGroups=video
+WorkingDirectory=/opt/family-firewall
+Environment=FF_CONFIG=/etc/family-firewall/firewall.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0027
+ExecStart=/opt/family-firewall/venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8080 --no-proxy-headers --no-server-header --log-level warning
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/family-firewall
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

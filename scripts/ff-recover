@@ -1,0 +1,19 @@
+#!/bin/sh
+# Emergency recovery without the dashboard. Run on the Pi (keyboard + screen, or SSH).
+#   sudo ff-recover open     load base rules: internet works for everyone, no restrictions
+#   sudo ff-recover closed   load lockdown rules: no device gets internet, the Pi stays reachable on the LAN
+#   sudo ff-recover flush    remove the Family Firewall table completely (Pi stops filtering)
+#   sudo ff-recover dhcp-off stop the Pi's DHCP server (then turn the router's DHCP back on)
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+case "${1:-open}" in
+  open|closed)
+    systemctl stop ff-web 2>/dev/null
+    /opt/family-firewall/venv/bin/python /opt/family-firewall/policyd/ff_policyd.py recover "$1"
+    echo "The dashboard is stopped so the scheduler does not re-apply rules. Start it again with: sudo systemctl start ff-web" ;;
+  flush)
+    systemctl stop ff-web ff-policyd 2>/dev/null
+    nft delete table inet ff 2>/dev/null; echo "Firewall table removed. Start again with: sudo systemctl start ff-policyd ff-web" ;;
+  dhcp-off)
+    systemctl disable --now dnsmasq; echo "Pi DHCP stopped. Turn the router's DHCP server back on." ;;
+  *) sed -n '2,7p' "$0" ;;
+esac

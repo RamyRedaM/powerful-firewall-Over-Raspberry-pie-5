@@ -1,0 +1,34 @@
+[Unit]
+Description=Family Firewall policy daemon (nftables, privileged)
+Documentation=file:///opt/family-firewall/docs/architecture.md
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target ff-web.service
+Wants=network-pre.target
+
+[Service]
+Type=simple
+Environment=FF_CONFIG=/etc/family-firewall/firewall.env
+ExecStart=/opt/family-firewall/venv/bin/python /opt/family-firewall/policyd/ff_policyd.py serve
+Restart=always
+RestartSec=2
+RuntimeDirectory=family-firewall
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+StateDirectory=family-firewall/policyd
+StateDirectoryMode=0700
+# Hardening: only what nftables and the DHCP reservation file need
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/family-firewall /run/family-firewall
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=no
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_CHOWN CAP_FOWNER CAP_DAC_OVERRIDE CAP_KILL
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

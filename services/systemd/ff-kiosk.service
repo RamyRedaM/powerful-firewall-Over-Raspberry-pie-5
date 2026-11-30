@@ -1,0 +1,26 @@
+[Unit]
+Description=Family Firewall screen (kiosk on the Pi's display)
+After=systemd-user-sessions.service ff-web.service plymouth-quit-wait.service
+Wants=ff-web.service
+Conflicts=getty@tty1.service
+
+[Service]
+User=ffkiosk
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/bin/cage -s -- /usr/local/bin/ff-kiosk-browser http://127.0.0.1:8080/kiosk
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target multi-user.target

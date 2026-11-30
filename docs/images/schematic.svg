@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b544"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4cc9a6"/></marker>
+    <marker id="bm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7aa7ff"/></marker>
+    <marker id="vm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c49bff"/></marker>
+    <style>
+      .t{fill:#e9ebf7}.s{fill:#b0b5dc;font-size:11.5px}.f{fill:#8389b8;font-size:11px}.h{font-weight:700}
+      .box{fill:#242a52;stroke:#3a4180;stroke-width:1.5}.in{fill:#1c2142;stroke:#3a4180;stroke-width:1.2}
+      .eth{stroke:#e9ebf7;stroke-width:3;fill:none}.wifi{stroke:#b0b5dc;stroke-width:2;fill:none;stroke-dasharray:7 6}
+      .num{fill:#f2b544}.numt{fill:#2a1f05;font-weight:800;font-size:12px}
+    </style>
+  </defs>
+  <rect width="1200" height="1040" rx="16" fill="#1c2142"/>
+  <text x="30" y="40" class="t h" font-size="20">Pi 5 Family Firewall: detailed schematic (single-port mode, example addresses)</text>
+  <text x="30" y="62" class="s">Physical connections, IP plan, services and ports on the Pi, and the path every packet takes. Gateway-mode differences in the dotted parts.</text>
+
+  <!-- ================= Row 1: internet, ONT, ISP router ================= -->
+  <g transform="translate(30,95)">
+    <path d="M30 70 a30 30 0 0 1 20-52 a38 38 0 0 1 70-8 a30 30 0 0 1 48 28 a24 24 0 0 1-8 46 h-122 a24 24 0 0 1-8-14z" fill="#242a52" stroke="#3a4180" stroke-width="1.5"/>
+    <text x="100" y="62" class="t h" text-anchor="middle">Internet</text>
+    <text x="100" y="78" class="f" text-anchor="middle">Quad9 / Cloudflare DNS</text>
+  </g>
+  <rect x="250" y="110" width="140" height="70" rx="10" class="box"/>
+  <text x="320" y="140" class="t h" text-anchor="middle">Fibre ONT</text>
+  <text x="320" y="158" class="s" text-anchor="middle">ISP handoff</text>
+  <line x1="208" y1="145" x2="250" y2="145" class="eth"/>
+
+  <rect x="460" y="92" width="360" height="130" rx="12" class="box"/>
+  <text x="640" y="118" class="t h" text-anchor="middle">ISP router + Wi-Fi (e.g. e&amp; / du)</text>
+  <text x="640" y="136" class="s" text-anchor="middle">LAN 192.168.1.1/24, NAT to the internet</text>
+  <text x="640" y="152" class="s" text-anchor="middle">DHCP server: OFF   IPv6 on LAN: OFF   Wi-Fi: ON</text>
+  <g font-size="11">
+    <rect x="478" y="170" width="54" height="36" rx="5" class="in"/><text x="505" y="192" class="s" text-anchor="middle">WAN</text>
+    <rect x="550" y="170" width="54" height="36" rx="5" class="in" stroke="#f2b544"/><text x="577" y="192" class="s" text-anchor="middle">LAN 1</text>
+    <rect x="612" y="170" width="54" height="36" rx="5" class="in"/><text x="639" y="192" class="s" text-anchor="middle">LAN 2</text>
+    <rect x="674" y="170" width="54" height="36" rx="5" class="in"/><text x="701" y="192" class="s" text-anchor="middle">LAN 3</text>
+    <rect x="736" y="170" width="68" height="36" rx="5" class="in"/><text x="770" y="186" class="s" text-anchor="middle">Wi-Fi</text><text x="770" y="199" class="f" text-anchor="middle">2.4/5 GHz</text>
+  </g>
+  <path d="M390 145 H430 V230 H505 V206" class="eth"/>
+  <text x="396" y="138" class="f">fibre/Ethernet</text>
+
+  <!-- ================= Raspberry Pi ================= -->
+  <rect x="30" y="285" width="640" height="500" rx="14" fill="#161a35" stroke="#f2b544" stroke-width="2"/>
+  <text x="50" y="312" class="h" fill="#f2b544" font-size="16">Raspberry Pi 5 (8 GB)  192.168.1.53</text>
+  <text x="50" y="330" class="s">BCM2712 4 x Cortex-A76 2.4 GHz, active cooler, Raspberry Pi OS Lite 64-bit, booted from SSD</text>
+
+  <!-- hardware ports on the Pi edge -->
+  <rect x="520" y="270" width="86" height="34" rx="6" fill="#242a52" stroke="#f2b544" stroke-width="1.5"/><text x="563" y="292" class="t h" text-anchor="middle" font-size="12">eth0 1 GbE</text>
+  <path d="M577 206 V270" class="eth" stroke="#f2b544"/>
+  <text x="525" y="262" class="f" text-anchor="end">Cat6 cable to LAN 1</text>
+
+  <rect x="630" y="360" width="60" height="40" rx="6" fill="#242a52" stroke="#3a4180"/><text x="660" y="378" class="s" text-anchor="middle">USB-C</text><text x="660" y="392" class="f" text-anchor="middle">27 W PSU</text>
+  <rect x="630" y="420" width="60" height="52" rx="6" fill="#242a52" stroke="#3a4180" stroke-dasharray="4 3"/><text x="660" y="438" class="s" text-anchor="middle">USB 3</text><text x="660" y="452" class="f" text-anchor="middle">eth1 WAN</text><text x="660" y="465" class="f" text-anchor="middle">(gateway)</text>
+  <rect x="630" y="492" width="60" height="40" rx="6" fill="#242a52" stroke="#3a4180"/><text x="660" y="510" class="s" text-anchor="middle">PCIe</text><text x="660" y="524" class="f" text-anchor="middle">M.2 HAT+</text>
+  <rect x="630" y="552" width="60" height="40" rx="6" fill="#242a52" stroke="#3a4180"/><text x="660" y="570" class="s" text-anchor="middle">HDMI0</text><text x="660" y="584" class="f" text-anchor="middle">micro</text>
+
+  <!-- software blocks inside the Pi -->
+  <g>
+    <rect x="50" y="345" width="270" height="160" rx="10" class="box" stroke="#f2b544"/>
+    <text x="64" y="368" class="t h">nftables  table inet ff  (kernel)</text>
+    <text x="64" y="388" class="s">input: LAN may reach 22, 53, 67, 80, 443, 8443</text>
+    <text x="64" y="405" class="s">forward: drop IPv6, lockdown, blocked set</text>
+    <text x="64" y="422" class="s">   (IP + MAC, both directions), DoT 853,</text>
+    <text x="64" y="439" class="s">   per-device ports, byte counters</text>
+    <text x="64" y="456" class="s">dstnat: any DNS :53 on LAN to 192.168.1.53</text>
+    <text x="64" y="473" class="s">srcnat: masquerade LAN to internet</text>
+    <text x="64" y="492" class="f">loaded atomically by ff-policyd, last-good kept</text>
+
+    <rect x="335" y="345" width="275" height="74" rx="10" class="box"/>
+    <text x="349" y="368" class="t h">AdGuard Home   UDP/TCP 53</text>
+    <text x="349" y="386" class="s">per-device services, categories, Safe Search,</text>
+    <text x="349" y="402" class="s">cache, DoH upstream, UI on 127.0.0.1:3000</text>
+
+    <rect x="335" y="430" width="275" height="75" rx="10" class="box"/>
+    <text x="349" y="453" class="t h">dnsmasq   DHCP UDP 67 (DNS off)</text>
+    <text x="349" y="471" class="s">pool .100 to .220, reservations,</text>
+    <text x="349" y="487" class="s">gives gateway .53 and DNS .53</text>
+
+    <rect x="50" y="520" width="170" height="70" rx="10" class="box"/>
+    <text x="64" y="543" class="t h">Caddy  TCP 443 / 80</text>
+    <text x="64" y="561" class="s">HTTPS, LAN address only</text>
+    <text x="64" y="577" class="f">AdGuard UI on 8443</text>
+
+    <rect x="235" y="520" width="215" height="70" rx="10" class="box"/>
+    <text x="249" y="543" class="t h">ff-web  127.0.0.1:8080</text>
+    <text x="249" y="561" class="s">dashboard, API, policy engine,</text>
+    <text x="249" y="577" class="s">scheduler, stats (user ffweb)</text>
+
+    <rect x="465" y="520" width="145" height="70" rx="10" class="box" stroke="#f2b544"/>
+    <text x="479" y="543" class="t h">ff-policyd</text>
+    <text x="479" y="561" class="s">root, Unix socket</text>
+    <text x="479" y="577" class="f">applies nftables rules</text>
+
+    <rect x="50" y="605" width="200" height="62" rx="10" class="box"/>
+    <text x="64" y="628" class="t h">SQLite on NVMe SSD</text>
+    <text x="64" y="646" class="s">devices, rules, traffic</text>
+
+    <rect x="265" y="605" width="185" height="62" rx="10" class="box"/>
+    <text x="279" y="628" class="t h">Kiosk (cage + Chromium)</text>
+    <text x="279" y="646" class="s">reads /api/kiosk locally</text>
+
+    <rect x="465" y="605" width="145" height="62" rx="10" class="box"/>
+    <text x="479" y="628" class="t h">Backups 03:00</text>
+    <text x="479" y="646" class="s">/var/lib/.../backups</text>
+
+    <!-- internal links -->
+    <g stroke="#b0b5dc" stroke-width="1.5" fill="none">
+      <path d="M220 555 H235"/><path d="M450 555 H465" marker-end="url(#am)" stroke="#f2b544"/>
+      <path d="M150 590 V605"/><path d="M357 590 V605"/>
+    </g>
+    <rect x="50" y="680" width="560" height="90" rx="10" fill="none" stroke="#2f3668"/>
+    <text x="64" y="702" class="t h">Daily load for 12 devices (measured, docs/performance.md)</text>
+    <text x="64" y="722" class="s">Speed one direction: no change.  Idle response: +0.03 ms.  IPTV 2 x 25 Mbit/s: 0% loss.</text>
+    <text x="64" y="740" class="s">Download + upload together: up to about 940 Mbit/s (single port).  DNS cached: under 1 ms.</text>
+    <text x="64" y="758" class="f">Typical peak use of this household: about 125 Mbit/s.</text>
+  </g>
+
+  <!-- ================= Devices ================= -->
+  <rect x="720" y="285" width="450" height="500" rx="14" fill="#161a35" stroke="#3a4180"/>
+  <text x="740" y="312" class="t h" font-size="16">Family devices (12)</text>
+  <text x="740" y="330" class="s">DHCP from the Pi: gateway 192.168.1.53, DNS 192.168.1.53</text>
+  <path d="M770 206 C780 250 900 250 945 285" class="wifi"/>
+  <text x="905" y="262" class="f">Wi-Fi</text>
+  <g>
+    <rect x="740" y="345" width="200" height="82" rx="10" class="box"/>
+    <text x="755" y="368" class="t h">Laptops x 3</text><text x="755" y="386" class="s">.21  .22  .23 (reserved)</text><text x="755" y="403" class="f">group Adults / Children</text><text x="755" y="418" class="f">peak 3 x 10 Mbit/s</text>
+    <rect x="950" y="345" width="200" height="82" rx="10" class="box"/>
+    <text x="965" y="368" class="t h">iPads x 3</text><text x="965" y="386" class="s">.31  .32  .33</text><text x="965" y="403" class="f">private Wi-Fi address OFF</text><text x="965" y="418" class="f">peak 3 x 8 Mbit/s</text>
+    <rect x="740" y="437" width="200" height="82" rx="10" class="box"/>
+    <text x="755" y="460" class="t h">Phones x 4</text><text x="755" y="478" class="s">.41  .42  .43  .44</text><text x="755" y="495" class="f">admin phone = protected</text><text x="755" y="510" class="f">peak 4 x 5 Mbit/s</text>
+    <rect x="950" y="437" width="200" height="82" rx="10" class="box" stroke="#c49bff"/>
+    <text x="965" y="460" class="t h">IPTV boxes x 2</text><text x="965" y="478" class="s">.61  .62  wired LAN 2 / 3</text><text x="965" y="495" class="f">option: Send directly to router</text><text x="965" y="510" class="f">peak 2 x 25 Mbit/s (4K)</text>
+  </g>
+  <path d="M639 206 V236 H1184 V470 H1150" class="eth" stroke="#c49bff" stroke-width="2.5"/>
+  <path d="M701 206 V228 H1192 V490 H1150" class="eth" stroke="#c49bff" stroke-width="2.5"/>
+  <text x="1060" y="222" class="f" fill="#c49bff">LAN 2 / 3 to IPTV</text>
+
+  <rect x="740" y="535" width="410" height="235" rx="10" class="in"/>
+  <text x="755" y="558" class="t h">IP plan (example, set at install)</text>
+  <g class="s">
+    <text x="755" y="580">192.168.1.0/24</text><text x="905" y="580">home LAN</text>
+    <text x="755" y="598">192.168.1.1</text><text x="905" y="598">ISP router (internet gateway)</text>
+    <text x="755" y="616">192.168.1.53</text><text x="905" y="616">Raspberry Pi (static)</text>
+    <text x="755" y="634">.20 to .99</text><text x="905" y="634">reservations made in the dashboard</text>
+    <text x="755" y="652">.100 to .220</text><text x="905" y="652">Pi DHCP pool (12 h leases)</text>
+    <text x="755" y="670">https://192.168.1.53</text><text x="905" y="670">admin dashboard (sign-in)</text>
+    <text x="755" y="688">https://192.168.1.53:8443</text><text x="905" y="688">AdGuard Home (advanced)</text>
+    <text x="755" y="706">ssh 192.168.1.53</text><text x="905" y="706">maintenance, ff-recover</text>
+    <text x="755" y="724">Timezone</text><text x="905" y="724">Asia/Dubai (schedules)</text>
+  </g>
+  <text x="755" y="750" class="f">Gateway mode: Pi eth1 to ONT/router, eth0 to a Wi-Fi AP in bridge mode,</text>
+  <text x="755" y="764" class="f">ISP router LAN moved to another subnet (e.g. 192.168.100.0/24).</text>
+
+  <!-- ================= Display ================= -->
+  <rect x="30" y="815" width="300" height="190" rx="12" fill="#242a52" stroke="#3a4180"/>
+  <rect x="48" y="833" width="264" height="120" rx="6" fill="#1c2142" stroke="#2f3668"/>
+  <circle cx="66" cy="852" r="6" fill="#4cc9a6"/><text x="80" y="857" class="t h" font-size="12">Internet online</text><text x="296" y="857" class="t h" font-size="12" text-anchor="end">21:59</text>
+  <text x="66" y="895" font-size="26" font-weight="800" fill="#7aa7ff">10.9</text><text x="130" y="895" class="f">Mb/s down</text>
+  <text x="196" y="895" font-size="26" font-weight="800" fill="#c49bff">1.1</text><text x="240" y="895" class="f">up</text>
+  <text x="66" y="925" class="s">11/12 online   4 paused   CPU 8%   52 C</text>
+  <text x="66" y="942" class="f">Admin: https://192.168.1.53</text>
+  <text x="48" y="975" class="t h">Pi screen (kiosk)</text>
+  <text x="48" y="993" class="s">micro-HDMI video, USB for power/touch</text>
+  <path d="M660 592 V800 H180 V815" stroke="#e9ebf7" stroke-width="2.5" fill="none"/>
+  <text x="430" y="794" class="f">micro-HDMI cable</text>
+
+  <!-- ================= Flows ================= -->
+  <rect x="350" y="815" width="820" height="190" rx="12" fill="#242a52" stroke="#3a4180"/>
+  <text x="370" y="840" class="t h">How a request flows (phone opens a website)</text>
+  <g>
+    <circle cx="380" cy="864" r="10" class="num"/><text x="380" y="868" class="numt" text-anchor="middle">1</text>
+    <text x="398" y="868" class="s">DHCP: phone joins Wi-Fi, the Pi (dnsmasq) gives it .41, gateway .53, DNS .53</text>
+    <circle cx="380" cy="890" r="10" class="num"/><text x="380" y="894" class="numt" text-anchor="middle">2</text>
+    <text x="398" y="894" class="s">DNS: phone asks .53 (any other DNS server on port 53 is redirected to .53). AdGuard Home checks the</text>
+    <text x="398" y="910" class="s">     device's rules: blocked app or category = refused, else answered from cache or upstream over DoH</text>
+    <circle cx="380" cy="934" r="10" class="num"/><text x="380" y="938" class="numt" text-anchor="middle">3</text>
+    <text x="398" y="938" class="s">Data: phone to Wi-Fi to router LAN to Pi eth0. nftables checks pause/block sets, ports, counts bytes</text>
+    <circle cx="380" cy="960" r="10" class="num"/><text x="380" y="964" class="numt" text-anchor="middle">4</text>
+    <text x="398" y="964" class="s">NAT: Pi sends it back out eth0 as .53 to the router, router NATs to the internet; replies return the same way</text>
+    <circle cx="380" cy="986" r="10" class="num"/><text x="380" y="990" class="numt" text-anchor="middle">5</text>
+    <text x="398" y="990" class="s">Control: admin browser to https://.53 (Caddy, ff-web). Rule change: ff-web to ff-policyd to nftables + AdGuard</text>
+  </g>
+
+  <!-- flow markers on the drawing -->
+  <path d="M930 345 C900 300 860 240 800 208" stroke="#f2b544" stroke-width="2" fill="none" marker-end="url(#am)"/>
+  <circle cx="880" cy="270" r="10" class="num"/><text x="880" y="274" class="numt" text-anchor="middle">3</text>
+  <path d="M560 222 V268" stroke="#f2b544" stroke-width="2" fill="none" marker-end="url(#am)"/>
+  <path d="M596 268 V222" stroke="#4cc9a6" stroke-width="2" fill="none" marker-end="url(#gm)"/>
+  <circle cx="540" cy="250" r="10" class="num"/><text x="540" y="254" class="numt" text-anchor="middle">3</text>
+  <circle cx="616" cy="232" r="10" class="num"/><text x="616" y="236" class="numt" text-anchor="middle">4</text>
+  <path d="M460 100 H230" stroke="#4cc9a6" stroke-width="2" fill="none" marker-end="url(#gm)" stroke-dasharray="2 0"/>
+  <circle cx="430" cy="100" r="10" class="num"/><text x="430" y="104" class="numt" text-anchor="middle">4</text>
+
+  <!-- legend -->
+  <g transform="translate(860,62)">
+    <line x1="0" y1="0" x2="26" y2="0" class="eth"/><text x="32" y="4" class="f">Ethernet</text>
+    <line x1="92" y1="0" x2="118" y2="0" class="wifi"/><text x="124" y="4" class="f">Wi-Fi</text>
+    <line x1="168" y1="0" x2="194" y2="0" stroke="#f2b544" stroke-width="2"/><text x="200" y="4" class="f">filtered path</text>
+  </g>
+</svg>

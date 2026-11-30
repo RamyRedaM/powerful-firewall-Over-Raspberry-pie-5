@@ -1,0 +1,9 @@
+#!/bin/sh
+# Keep the new network settings (cancel the automatic rollback).
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+if systemctl is-active --quiet ff-net-rollback.timer; then
+  systemctl stop ff-net-rollback.timer ff-net-rollback.service 2>/dev/null
+  echo "New network settings kept. Next: turn off the router's DHCP, then sudo ff-cutover dhcp"
+else
+  echo "No pending network change."
+fi

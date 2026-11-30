@@ -1,0 +1,4 @@
+# Family Firewall web app. Installed into /opt/family-firewall/venv by installer/install.sh
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0
+python-multipart>=0.0.9

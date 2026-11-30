@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="860" height="250" rx="14" fill="#1c2142"/>
+  <text x="24" y="34" fill="#e9ebf7" font-size="17" font-weight="700">Gateway mode (strongest): Pi sits between the internet and your Wi-Fi</text>
+  <g stroke="#3a4180" stroke-width="2" fill="#242a52">
+    <rect x="20" y="80" width="150" height="90" rx="10"/>
+    <rect x="230" y="80" width="200" height="90" rx="10" stroke="#f2b544"/>
+    <rect x="490" y="80" width="160" height="90" rx="10"/>
+    <rect x="710" y="80" width="130" height="90" rx="10"/>
+  </g>
+  <text x="95" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">ISP modem / ONT</text>
+  <text x="95" y="132" fill="#b0b5dc" text-anchor="middle" font-size="12">or ISP router on a</text>
+  <text x="95" y="150" fill="#b0b5dc" text-anchor="middle" font-size="12">different subnet</text>
+  <text x="330" y="108" fill="#f2b544" text-anchor="middle" font-weight="700">Raspberry Pi 5</text>
+  <text x="330" y="128" fill="#b0b5dc" text-anchor="middle" font-size="12">WAN: USB 3 adapter (eth1)</text>
+  <text x="330" y="146" fill="#b0b5dc" text-anchor="middle" font-size="12">LAN: built-in eth0</text>
+  <text x="330" y="162" fill="#b0b5dc" text-anchor="middle" font-size="12">192.168.1.53</text>
+  <text x="570" y="112" fill="#e9ebf7" text-anchor="middle" font-weight="700">Wi-Fi router</text>
+  <text x="570" y="132" fill="#b0b5dc" text-anchor="middle" font-size="12">in Access Point /</text>
+  <text x="570" y="150" fill="#b0b5dc" text-anchor="middle" font-size="12">bridge mode, DHCP off</text>
+  <text x="775" y="120" fill="#e9ebf7" text-anchor="middle" font-weight="700">Devices</text>
+  <text x="775" y="140" fill="#4cc9a6" text-anchor="middle" font-size="12">no way around</text>
+  <text x="775" y="156" fill="#4cc9a6" text-anchor="middle" font-size="12">the Pi</text>
+  <g stroke="#b0b5dc" stroke-width="2"><line x1="170" y1="125" x2="230" y2="125"/><line x1="430" y1="125" x2="490" y2="125"/></g>
+  <line x1="650" y1="125" x2="710" y2="125" stroke="#b0b5dc" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="200" y="210" fill="#8389b8" font-size="12">Needs: a USB 3 Gigabit Ethernet adapter, and a router that supports Access Point mode</text>
+  <text x="200" y="228" fill="#8389b8" font-size="12">(or a separate Wi-Fi access point). Turn off the ISP router's own Wi-Fi.</text>
+</svg>

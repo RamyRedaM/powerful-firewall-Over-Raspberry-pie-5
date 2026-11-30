@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/family-firewall/installer/configure-network.sh "$@"

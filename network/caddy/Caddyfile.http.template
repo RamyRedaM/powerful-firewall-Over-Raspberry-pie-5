@@ -1,0 +1,9 @@
+# Family Firewall reverse proxy (plain HTTP, FF_HTTPS=0). Use only on a trusted LAN.
+{
+	auto_https off
+}
+
+http://@PI_IP@ {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}

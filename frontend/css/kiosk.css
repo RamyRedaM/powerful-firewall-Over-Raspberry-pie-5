@@ -1,0 +1,36 @@
+/* Pi screen: glanceable network health. Sized in viewport units so it fits 480x320 up to 1920x1080. */
+@font-face { font-family: "Manrope"; src: url("/static/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+:root { --bg: #1c2142; --panel: #242a52; --line: #2f3668; --ink: #e9ebf7; --ink2: #a9aed6; --ink3: #8389b8; --sea: #4cc9a6; --coral: #f0706a; --amber: #f2b544; --sky: #7aa7ff; --violet: #c49bff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Manrope", system-ui, sans-serif; overflow: hidden; cursor: none; font-feature-settings: "tnum" 1; }
+.k { height: 100vh; display: grid; grid-template-rows: auto 1fr auto auto; gap: 2.2vmin; padding: 3vmin 3.5vmin; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.net { display: flex; align-items: center; gap: 2.4vmin; }
+.led { width: 4.2vmin; height: 4.2vmin; border-radius: 50%; background: var(--ink3); box-shadow: 0 0 0 1vmin rgba(255,255,255,.05); }
+.led.ok { background: var(--sea); box-shadow: 0 0 0 1vmin rgba(76,201,166,.18); }
+.led.bad { background: var(--coral); box-shadow: 0 0 0 1vmin rgba(240,112,106,.22); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.big { font-size: 6.4vmin; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.sub { font-size: 2.8vmin; color: var(--ink2); }
+.clock { text-align: right; }
+.flow { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; background: var(--panel); border-radius: 2.4vmin; padding: 3vmin 4vmin; overflow: hidden; }
+.flow > div { position: relative; z-index: 1; }
+.lbl { font-size: 2.7vmin; color: var(--ink2); font-weight: 600; }
+.huge { font-size: 15vmin; font-weight: 800; letter-spacing: -0.04em; line-height: .95; color: var(--sky); }
+.huge.up { color: var(--violet); }
+.unit { font-size: 3vmin; color: var(--ink2); font-weight: 700; }
+#spark { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6vmin; }
+.tiles > div { background: var(--panel); border-radius: 1.8vmin; padding: 1.8vmin 2vmin; min-width: 0; }
+.tiles .v { font-size: 5.2vmin; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tiles .v.warn { color: var(--amber); } .tiles .v.bad { color: var(--coral); }
+.tiles .sub { font-size: 2.2vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+footer { display: flex; gap: 2vmin; align-items: center; font-size: 2.6vmin; color: var(--ink2); flex-wrap: wrap; }
+.chk::before { content: ""; display: inline-block; width: 1.8vmin; height: 1.8vmin; border-radius: 50%; background: var(--ink3); margin-right: 1vmin; vertical-align: middle; }
+.chk.ok::before { background: var(--sea); } .chk.bad::before { background: var(--coral); }
+.chk.bad { color: var(--coral); font-weight: 700; }
+.alert { background: var(--coral); color: #2b0d0b; font-weight: 800; border-radius: 99px; padding: .2vmin 1.6vmin; }
+.admin { margin-left: auto; }
+.hidden { display: none; }
+.stale .flow, .stale .tiles { opacity: .5; }
+@media (max-aspect-ratio: 4/3) { .tiles { grid-template-columns: repeat(3, 1fr); } .huge { font-size: 12vmin; } }

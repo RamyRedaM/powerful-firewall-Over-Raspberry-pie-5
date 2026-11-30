@@ -1,0 +1,19 @@
+[Unit]
+Description=Family Firewall screen, text mode (for small SPI/framebuffer displays)
+After=ff-web.service
+Conflicts=getty@tty1.service ff-kiosk.service
+
+[Service]
+User=ffkiosk
+Group=tty
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=tty
+TTYReset=yes
+TTYVHangup=yes
+ExecStart=/opt/family-firewall/venv/bin/python /opt/family-firewall/kiosk/ff_kiosk_tty.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
