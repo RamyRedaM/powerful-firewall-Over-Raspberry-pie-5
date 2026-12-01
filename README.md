@@ -511,4 +511,8 @@ API documentation is generated live at **https://192.168.1.53/api/docs** (OpenAP
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Bundled: Chart.js (MIT), Manrope font (SIL Open Font License). AdGuard Home is downloaded at install time from its official releases (GPL-3.0).
+Copyright (C) 2026 Ramy REDA.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License version 3** (GPL-3.0) as published by the Free Software Foundation. It is distributed WITHOUT ANY WARRANTY; see [LICENSE](LICENSE) for the full text.
+
+Bundled third-party files keep their own licenses: Chart.js (MIT, `frontend/vendor/chart.js.LICENSE.md`) and the Manrope font (SIL Open Font License, `frontend/fonts/Manrope-OFL.txt`). AdGuard Home is downloaded at install time from its official releases (GPL-3.0).
