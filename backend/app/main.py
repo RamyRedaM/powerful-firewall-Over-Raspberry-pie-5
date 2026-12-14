@@ -171,7 +171,8 @@ def require_user(request: Request) -> dict:
         if not sent or not secrets.compare_digest(sent, s["csrf"]):
             raise HTTPException(403, "Security token missing or expired. Reload the page.")
         # The default password is printed in the README: until it is changed, the account can only change it.
-        if s["must_change_pw"] and request.url.path not in PW_CHANGE_ALLOWED:
+        if s["must_change_pw"] and request.url.path not in PW_CHANGE_ALLOWED \
+                and not (request.url.path.startswith("/api/devices/") and request.url.path.endswith("/verify")):
             raise HTTPException(403, "Change the default password first (Settings > Your password).")
     s["ip"] = client_ip(request)
     return s

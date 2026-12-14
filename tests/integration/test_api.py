@@ -67,6 +67,8 @@ def test_default_password_flag_and_change(client):
     assert r.status_code == 403 and "default password" in r.json()["detail"]
     assert client.put("/api/settings", json={}, headers=h).status_code == 403
     assert client.get("/api/devices").status_code == 200          # reading is still fine
+    did = client.get("/api/devices").json()[0]["id"]
+    assert client.post(f"/api/devices/{did}/verify", headers=h).status_code in (200, 409)   # read-only check allowed
     assert client.post("/api/auth/password", json={"current": "Firewall", "new": "weak"}, headers=h).status_code == 422
     assert client.post("/api/auth/password", json={"current": "Firewall", "new": "Dune-Sunset-42!"}, headers=h).status_code == 200
     assert client.get("/api/auth/me").json()["must_change_pw"] is False
