@@ -62,6 +62,11 @@ def test_csrf_required(client):
 def test_default_password_flag_and_change(client):
     h = login(client)
     assert client.get("/api/auth/me").json()["must_change_pw"] is True
+    # with the published default password nothing can be changed except the password itself
+    r = client.post("/api/emergency", json={"enabled": True}, headers=h)
+    assert r.status_code == 403 and "default password" in r.json()["detail"]
+    assert client.put("/api/settings", json={}, headers=h).status_code == 403
+    assert client.get("/api/devices").status_code == 200          # reading is still fine
     assert client.post("/api/auth/password", json={"current": "Firewall", "new": "weak"}, headers=h).status_code == 422
     assert client.post("/api/auth/password", json={"current": "Firewall", "new": "Dune-Sunset-42!"}, headers=h).status_code == 200
     assert client.get("/api/auth/me").json()["must_change_pw"] is False

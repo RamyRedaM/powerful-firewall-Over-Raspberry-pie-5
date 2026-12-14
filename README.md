@@ -197,7 +197,7 @@ The installer asks a few questions. Press Enter to accept the defaults shown in 
     If rules fail to load at boot: closed (kids offline) or open (house online) [closed]:
 ```
 
-It then installs the packages, AdGuard Home (download verified against the official checksum), the firewall daemon, the dashboard and the Pi screen, and ends with:
+It then installs the packages, AdGuard Home v1.0.2 (the tested version, download verified against the official checksum), the firewall daemon, the dashboard and the Pi screen, and ends with:
 
 ```text
 Phase 1 complete. Your network has not been changed yet.
@@ -288,7 +288,7 @@ Sign in with:
 
 ### 4.2 Change the password (do this first)
 
-Until you change it, every page shows a banner, and the dashboard takes you to **Settings** after sign-in. Pick at least 10 characters with three of: lowercase, uppercase, digits, symbols. You can also turn on **two-step sign-in** (authenticator app) on the same page.
+Until you change it, every page shows a banner, the dashboard takes you to **Settings** after sign-in, and **nothing else can be saved** (the default password is published in this README). Pick at least 10 characters with three of: lowercase, uppercase, digits, symbols. You can also turn on **two-step sign-in** (authenticator app) on the same page.
 
 ![Settings](docs/images/12-settings.png)
 
@@ -466,10 +466,13 @@ Open http://127.0.0.1:8080 and sign in with `admin` / `Firewall`. The Pi screen 
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest                                     # unit + API security tests
+python -m pytest                                     # 81 tests: units, API security, every API route
 sudo python3 tests/netns/enforcement_test.py         # real-kernel enforcement test (Linux, root)
 sudo python3 tests/netns/performance_test.py         # speed / latency / IPTV / DNS with 12 simulated devices
+python tests/ui/ui_audit.py http://127.0.0.1:8080    # browser sweep of every page and dialog (demo mode)
 ```
+
+**Full system audit:** [docs/AUDIT.md](docs/AUDIT.md). It found 9 problems, all fixed; the most important were an installer stop with the current AdGuard Home (1.0) and the default password being usable for changes.
 
 The enforcement test builds a miniature home network out of Linux network namespaces and runs the real policy daemon: it checks that blocked devices really lose internet, other devices do not, DNS is redirected to the Pi, DNS-over-TLS is refused, ports are blocked per device, lockdown spares admin devices, rules survive a restart, invalid updates leave the previous rules in force, fail-closed works, and unprivileged users cannot talk to the daemon. Latest results: [docs/testing.md](docs/testing.md).
 
@@ -507,7 +510,7 @@ pi5-family-firewall/
   docs/                     architecture, topology, hardware, security, limitations, operations, recovery, backup, testing, API
 ```
 
-API documentation is generated live at **https://192.168.1.53/api/docs** (OpenAPI). See [docs/api.md](docs/api.md).
+API documentation is generated live at **https://192.168.1.53/api/docs** (OpenAPI, sign in first). See [docs/api.md](docs/api.md).
 
 ## License
 

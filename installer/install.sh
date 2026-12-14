@@ -155,7 +155,11 @@ done
 step "6/10  AdGuard Home (DNS filtering)"
 if [[ ! -x /opt/AdGuardHome/AdGuardHome ]]; then
   TMP=$(mktemp -d)
-  BASE=https://github.com/AdguardTeam/AdGuardHome/releases/latest/download
+  # Pinned to the version this project was tested with (FF_ADGUARD_VERSION=latest to follow upstream)
+  AGV=${FF_ADGUARD_VERSION:-v1.0.2}
+  if [[ "$AGV" == latest ]]; then BASE=https://github.com/AdguardTeam/AdGuardHome/releases/latest/download
+  else BASE=https://github.com/AdguardTeam/AdGuardHome/releases/download/$AGV; fi
+  info "AdGuard Home $AGV"
   curl -fsSL -o "$TMP/agh.tar.gz" "$BASE/AdGuardHome_linux_arm64.tar.gz" || die "Download of AdGuard Home failed"
   curl -fsSL -o "$TMP/checksums.txt" "$BASE/checksums.txt" || die "Download of AdGuard Home checksums failed"
   WANT=$(awk '/AdGuardHome_linux_arm64.tar.gz/{print $1}' "$TMP/checksums.txt")

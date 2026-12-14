@@ -1,6 +1,6 @@
 # API
 
-The dashboard is a client of a JSON API. Full interactive OpenAPI documentation is served by the Pi at **https://192.168.1.53/api/docs** (and the schema at `/api/openapi.json`).
+The dashboard is a client of a JSON API. Full interactive OpenAPI documentation is served by the Pi at **https://192.168.1.53/api/docs** (and the schema at `/api/openapi.json`), for signed-in users only.
 
 ## Authentication
 

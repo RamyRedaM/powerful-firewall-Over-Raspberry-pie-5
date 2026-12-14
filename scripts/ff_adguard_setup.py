@@ -34,9 +34,10 @@ def load_env(path):
 
 
 def call(base, method, path, body=None, auth=None, timeout=15):
+    # AdGuard Home 1.0 answers 415 to a JSON content type with an empty body: only send it with a body
     req = urllib.request.Request(f"{base}/control/{path}", method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json"} if body is not None else {})
     if auth:
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{auth[0]}:{auth[1]}".encode()).decode())
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -87,7 +88,7 @@ def main():
     dns = call(base, "GET", "dns_info", auth=auth)
     dns.update({"upstream_dns": UPSTREAMS, "bootstrap_dns": BOOTSTRAP, "upstream_mode": "load_balance",
                 "blocked_response_ttl": 10, "cache_size": 4194304, "cache_optimistic": True, "ratelimit": 0,
-                "blocking_mode": "default", "enable_dnssec": True})
+                "blocking_mode": "default", "dnssec_enabled": True})
     for k in ("default_local_ptr_upstreams",):
         dns.pop(k, None)
     call(base, "POST", "dns_config", dns, auth=auth)
